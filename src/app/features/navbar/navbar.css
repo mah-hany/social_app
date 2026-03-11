@@ -1,0 +1,22 @@
+#navbar-user{
+    background-color: #F8FAFC;
+    border-radius: 15px;
+    border: 1px solid #EFEDF0;
+    padding: 10px 20px;
+}
+/* #navbar-user {
+    background-color: rgba(51, 65, 85, 0.6); 
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    padding: 10px 20px;
+}
+
+#navbar-user a {
+    color: #CBD5E1; 
+    transition: 0.2s ease;
+}
+
+#navbar-user a:hover {
+    color: #60A5FA;
+} */

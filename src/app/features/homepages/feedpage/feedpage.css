@@ -1,0 +1,21 @@
+    body { font-family: 'Sora', sans-serif; }
+    .nav-item { transition: background 0.15s, color 0.15s; }
+    .nav-item:hover { background: #f1f5f9; }
+    .nav-item.active { background: #eff6ff; color: #2563eb; }
+    .follow-btn { transition: background 0.15s, color 0.15s; }
+    .follow-btn:hover { background: #2563eb; color: #fff; }
+    textarea:focus { outline: none; }
+    .post-card { transition: box-shadow 0.2s; }
+    .post-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.4s ease forwards; }
+    .d1 { animation-delay: 0.05s; opacity: 0; }
+    .d2 { animation-delay: 0.15s; opacity: 0; }
+    .d3 { animation-delay: 0.25s; opacity: 0; }
+
+:is([type=text], [type=email], [type=url], [type=password], [type=number], [type=date], [type=datetime-local], [type=month], [type=search], [type=tel], [type=time], [type=week], [multiple], textarea, select):focus {
+    --tw-ring-color: none;
+}
