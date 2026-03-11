@@ -1,0 +1,45 @@
+<div class="loginform">
+    <div class="box">
+        <div class="login">
+            <div class="loginBx">
+                <h2 class="flex items-center gap-2">
+                    <img width="44" height="24" src="/favicon.ico" alt="login" />
+                    <!-- <i class="fa-solid fa-right-to-bracket"></i> -->
+                    register
+                    <!-- <i class="fa-solid fa-heart"></i> -->
+                </h2>
+                <form [formGroup]="registerform" (ngSubmit)="submit()" class="loginBx">
+                    <input type="text" formControlName="name" placeholder="Enter your name">
+                    <p [hidden]="!(registerform.get('name')?.touched && registerform.get('name')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid name.</p>
+                    <input type="text" formControlName="username" placeholder="Enter your username">
+                    <p [hidden]="!(registerform.get('username')?.touched && registerform.get('username')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid username.</p>
+                    <input type="email" formControlName="email" placeholder="Enter your email">
+                    <p [hidden]="!(registerform.get('email')?.touched && registerform.get('email')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid email.</p>
+                    <input type="date" formControlName="dateOfBirth" placeholder="Enter your date of birth">
+                    <p [hidden]="!(registerform.get('dateOfBirth')?.touched && registerform.get('dateOfBirth')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid date of birth.</p>
+                    <select id="gender" formControlName="gender">
+                        <option selected >Enter your gender</option>
+                        <option value="male">male</option>
+                        <option value="female">female</option>
+                    </select>
+                    <input type="password" formControlName="password" placeholder="Enter your password">
+                    <p [hidden]="!(registerform.get('password')?.touched && registerform.get('password')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid password.</p>
+                    <input type="password" formControlName="rePassword" placeholder="Re-enter your password">
+                    <p [hidden]="!(registerform.get('rePassword')?.touched && registerform.get('rePassword')?.invalid)" class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong"><span class="font-medium">Oh!</span> Please enter a valid re-password.</p>
+
+                    <p [hidden]="!sucessflage"
+                        class=" bg-success-soft border border-success-subtle text-fg-success-strong text-sm rounded-base focus:ring-success focus:border-success block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-success-strong">
+                        {{sucessmassager}}</p>
+                    <p [hidden]="!errorflage"
+                        class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong">
+                        {{errormassager}}</p>
+
+                    <input type="submit" value="Register" [disabled]="registerform.invalid" class="cursor-pointer disabled:bg-gray-300 disabled:border-gray-300 disabled:text-gray-500 disabled:shadow-none bg-primary text-white rounded-base focus:ring-primary focus:border-primary block w-full px-3 py-2.5 shadow-xs">
+                </form>
+                <div class="group">
+                    <a href="#">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

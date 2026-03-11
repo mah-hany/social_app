@@ -1,0 +1,41 @@
+<div class="loginform">
+    <div class="box">
+        <div class="login">
+            <div class="loginBx">
+                <h2 class="flex items-center gap-2">
+                    <img width="54" height="34" src="/favicon.ico" alt="login" />
+                    Login
+                </h2>
+                <form [formGroup]="loginform" (ngSubmit)="submit()" class="loginBx">
+                    <div class="w-100">
+                        <input type="email" formControlName="email" placeholder="Enter your email">
+                        <p [hidden]="!(loginform.get('email')?.touched && loginform.get('email')?.invalid)"
+                            class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong">
+                            <span class="font-medium">Oh!</span> Please enter a valid email.
+                        </p>
+                    </div>
+
+                    <div class="w-100">
+                        <input type="password" formControlName="password" placeholder="Enter your password">
+                        <p [hidden]="!(loginform.get('password')?.touched && loginform.get('password')?.invalid)"
+                            class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong">
+                            <span class="font-medium">Oh!</span> Please enter a correct password.
+                        </p>
+                    </div>
+                    <p [hidden]="!sucessflage"
+                        class=" bg-success-soft border border-success-subtle text-fg-success-strong text-sm rounded-base focus:ring-success focus:border-success block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-success-strong">
+                        {{sucessmassager}}</p>
+                    <p [hidden]="!errorflage"
+                        class=" bg-danger-soft border border-danger-subtle text-fg-danger-strong text-sm rounded-base focus:ring-danger focus:border-danger block w-full px-3 py-2.5 shadow-xs placeholder:text-fg-danger-strong">
+                        {{errormassager}}</p>
+
+                    <input type="submit" value="Login" [disabled]="loginform.invalid">
+                </form>
+                <div class="group">
+                    <a href="#">Forgot Password?</a>
+                    <a href="/register">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
